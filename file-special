@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cute Bear Pages</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Love Decoration -->
+  <div class="heart h1"></div>
+  <div class="heart h2"></div>
+  <div class="heart h3"></div>
+  <div class="heart h4"></div>
+  <div class="heart h5"></div>
+
+  <!-- === COVER PAGE === -->
+  <section id="cover" class="cover active">
+    <h1>💕 Selamat Datang 💕</h1>
+    <img src="bear.jpg" alt="Cover Bear">
+    <button class="btn" onclick="goPage('main')">Mulai</button>
+  </section>
+
+  <!-- === MAIN MENU PAGE === -->
+  <section id="main">
+    <div class="card">
+      <img src="bear.jpg" alt="Bear">
+      <div class="caption">I Love You ❤️</div>
+      <div>
+        <button class="btn" onclick="goPage('cover')">⬅ Back</button>
+        <button class="btn" onclick="goPage('next')">Halaman Selanjutnya ➝</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- === NEXT PAGE (Halaman ke-3: teks kiri, foto kanan) === -->
+  <section id="next">
+    <div class="card side-by-side">
+      <div class="text">
+        <h2>Selalu Bersamamu 💖</h2>
+        <p>
+          Kamu adalah bagian terindah dalam hidupku.  
+          Aku ingin selalu bersamamu selamanya. 💕
+        </p>
+        <button class="btn" onclick="goPage('main')">⬅ Kembali</button>
+        <button class="btn" onclick="goPage('next2')">Lanjut ➝</button>
+      </div>
+      <div class="image">
+        <img src="IMG-20250708-WA0065.jpg" alt="Next Bear">
+      </div>
+    </div>
+  </section>
+
+  <!-- === NEXT2 PAGE (Halaman ke-4: foto kiri, teks kanan) === -->
+  <section id="next2">
+    <div class="card side-by-side reverse">
+      <div class="image">
+        <img src="1000030042.jpg" alt="Next Bear 2">
+      </div>
+      <div class="text">
+        <h2>Kamu dan Aku 🌹</h2>
+        <p>
+          Setiap detik bersamamu adalah anugerah.  
+          Semoga kisah kita indah selamanya. 💞
+        </p>
+        <button class="btn" onclick="goPage('next')">⬅ Kembali</button>
+        <button class="btn" onclick="goPage('next3')">Lanjut ➝</button>
+      </div>
+    </div>
+  </section>
+
+    <!-- === NEXT3 PAGE (Halaman ke-5: teks atas, foto bawah) === -->
+  <section id="next3">
+    <div class="card vertical">
+      <div class="text">
+        <h2>Kenangan Indah 🌸</h2>
+        <p>
+          Setiap momen bersamamu adalah kenangan indah  
+          yang selalu tersimpan di hati. 💕
+        </p>
+      </div>
+      <div class="image">
+        <img src="8b282eb7-7c93-44c6-8163-ea2fc1d94b4b.png" alt="Next Bear 3">
+      </div>
+      <div>
+        <button class="btn" onclick="goPage('next2')">⬅ Kembali</button>
+        <button class="btn" onclick="goPage('next4')">Lanjut ➝</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- === NEXT4 PAGE (Halaman ke-6: foto atas, teks bawah) === -->
+  <section id="next4">
+    <div class="card vertical">
+      <div class="image">
+        <img src="IMG-20250317-WA0024.jpg" alt="Next Bear 4">
+      </div>
+      <div class="text">
+        <h2>Tetap Bersamaku 💖</h2>
+        <p>
+          Meski waktu terus berjalan,  
+          aku ingin selalu ada di sisimu selamanya. ✨
+        </p>
+      </div>
+      <div>
+        <button class="btn" onclick="goPage('next3')">⬅ Kembali</button>
+      </div>
+    </div>
+  </section>
+
+<script>
+  function goPage(pageId) {
+    const sections = document.querySelectorAll("section");
+    sections.forEach(sec => {
+      if (sec.id === pageId) {
+        sec.classList.add("active");
+      } else {
+        sec.classList.remove("active");
+      }
+    });
+  }
+</script>
+</body>
+</html>
+/* === GLOBAL STYLE === */
+body {
+  margin: 0;
+  padding: 0;
+  font-family: 'Comic Sans MS', cursive, sans-serif;
+  text-align: center;
+  background: repeating-linear-gradient(
+    45deg,
+    #ffe6d9,
+    #ffe6d9 30px,
+    #fff4ec 30px,
+    #fff4ec 60px
+  );
+  overflow-x: hidden;
+}
+
+section {
+  display: none;
+  min-height: 100vh;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+}
+section.active {
+  display: flex;
+}
+
+/* === LOVE DECORATION === */
+.heart {
+  position: absolute;
+  width: 80px;
+  height: 80px;
+  background: #f7a9a8;
+  transform: rotate(45deg);
+  border-radius: 50% 50% 0 0;
+  animation: float 6s infinite ease-in-out;
+  opacity: 0.3;
+  z-index: 0;
+}
+.heart::before,
+.heart::after {
+  content: '';
+  position: absolute;
+  width: 80px;
+  height: 80px;
+  background: #f7a9a8;
+  border-radius: 50%;
+}
+.heart::before { top: -40px; left: 0; }
+.heart::after { left: -40px; top: 0; }
+.h1 { top: 20%; left: 10%; }
+.h2 { top: 50%; left: 80%; animation-duration: 8s; }
+.h3 { top: 70%; left: 20%; animation-duration: 10s; }
+.h4 { top: 30%; left: 60%; animation-duration: 7s; }
+.h5 { top: 80%; left: 40%; animation-duration: 12s; }
+
+@keyframes float {
+  0%,100% { transform: rotate(45deg) translateY(0); }
+  50% { transform: rotate(45deg) translateY(-20px); }
+}
+
+/* === COVER === */
+.cover h1 {
+  font-size: 2rem;
+  color: #d47f6a;
+  margin-bottom: 20px;
+  z-index: 2;
+}
+.cover img {
+  width: 180px;
+  border-radius: 50%;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+  margin-bottom: 20px;
+  z-index: 2;
+}
+
+/* === BUTTON === */
+.btn {
+  display: inline-block;
+  margin: 5px;
+  padding: 12px 25px;
+  background: #f7a9a8;
+  color: white;
+  font-size: 1rem;
+  font-weight: bold;
+  border-radius: 12px;
+  border: none;
+  text-decoration: none;
+  cursor: pointer;
+  transition: 0.3s;
+  z-index: 2;
+}
+.btn:hover { background: #e98c89; }
+
+/* === CARD (MAIN & NEXT) === */
+.card {
+  margin: 20px auto;
+  background: #ffffff;
+  padding: 15px;
+  border-radius: 15px;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+  width: 280px;
+  z-index: 2;
+}
+.card img {
+  width: 100%;
+  border-radius: 12px;
+}
+.caption {
+  margin-top: 12px;
+  font-size: 18px;
+  color: #d47f6a;
+  font-weight: bold;
+}
+/* === SIDE-BY-SIDE (Halaman 3) === */
+.side-by-side {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 15px;
+  width: 90%;
+  max-width: 900px;
+}
+
+.side-by-side .text {
+  flex: 1;
+  text-align: left;
+  color: #d47f6a;
+  font-size: 1rem;
+}
+
+.side-by-side .image {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+}
+
+.side-by-side .image img {
+  width: 100%;
+  max-width: 300px;
+  border-radius: 15px;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+}
+
+/* === REVERSE (Halaman 4: foto kiri, teks kanan) === */
+.reverse {
+  flex-direction: row-reverse;
+}
+
+/* Responsif HP: tetap horizontal tapi lebih kecil */
+@media (max-width: 600px) {
+  .side-by-side {
+    flex-direction: row;
+    align-items: flex-start;
+  }
+  .side-by-side .text {
+    font-size: 0.9rem;
+  }
+  .side-by-side .image img {
+    max-width: 180px;
+  }
+}
+/* === VERTICAL LAYOUT (Halaman 5) === */
+.vertical {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 15px;
+  width: 90%;
+  max-width: 700px;
+  text-align: center;
+}
+
+.vertical .text {
+  color: #d47f6a;
+  font-size: 1rem;
+}
+
+.vertical .image img {
+  width: 100%;
+  max-width: 500px;
+  border-radius: 15px;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+}
+/* ==== TRANSISI POP UP ==== */
+section {
+  display: none;
+  opacity: 0;
+  transform: scale(0.8);
+  transition: opacity 0.5s ease, transform 0.5s ease;
+}
+
+section.active {
+  display: flex; /* atau block, sesuai layout */
+  opacity: 1;
+  transform: scale(1);
+  animation: popup 0.5s ease;
+}
+
+@keyframes popup {
+  0% {
+    opacity: 0;
+    transform: scale(0.8);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
